@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-BIT SNAKE // ARCADE EDITION</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b140c'/%3E%3Crect x='2' y='10' width='8' height='3' fill='%2322c55e'/%3E%3Crect x='7' y='4' width='3' height='6' fill='%234ade80'/%3E%3Crect x='7' y='4' width='5' height='3' fill='%234ade80'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%230b140c'/%3E%3Crect x='3' y='4' width='3' height='3' fill='%23ff3b5c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="arcade-cabinet" aria-label="8-Bit Snake Arcade Cabinet">
+    <header class="cabinet-marquee">
+      <div class="marquee-leds" aria-hidden="true">
+        <span class="led led-green"></span>
+        <span class="led led-amber"></span>
+        <span class="led led-pink"></span>
+      </div>
+      <h1 class="marquee-title">8-BIT SNAKE</h1>
+      <span class="marquee-badge">CRT-80</span>
+    </header>
+
+    <section class="hud-bar" aria-label="Game Status">
+      <div class="hud-cell">
+        <span class="hud-label">SCORE</span>
+        <span id="score" class="hud-value hud-green">0000</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">HIGH</span>
+        <span id="high-score" class="hud-value hud-amber">0000</span>
+      </div>
+      <div class="hud-cell hud-cell-sm">
+        <span class="hud-label">LV</span>
+        <span id="level" class="hud-value hud-pink">01</span>
+      </div>
+      <div class="hud-cell hud-cell-status">
+        <span class="hud-label">STATE</span>
+        <span id="status-text" class="hud-value hud-status">READY</span>
+      </div>
+    </section>
+
+    <section class="crt-bezel" aria-label="Game Display">
+      <div class="crt-screen">
+        <canvas id="game-canvas" width="400" height="400" aria-label="8-Bit Snake Game Board"></canvas>
+        <div id="overlay" class="screen-overlay" role="dialog" aria-live="polite" aria-labelledby="overlay-title">
+          <div class="overlay-card">
+            <h2 id="overlay-title" class="overlay-title">8-BIT SNAKE</h2>
+            <p id="overlay-subtitle" class="overlay-subtitle">PRESS START OR SPACE</p>
+            <button id="btn-start" type="button" class="pixel-btn pixel-btn-primary">START GAME</button>
+          </div>
+        </div>
+        <div class="crt-scanlines" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="Game Controls">
+      <div class="deck-left">
+        <div class="action-buttons">
+          <button id="btn-pause" type="button" class="pixel-btn pixel-btn-amber" aria-pressed="false">PAUSE</button>
+          <button id="btn-mute" type="button" class="pixel-btn pixel-btn-pink" aria-pressed="false">SFX: ON</button>
+        </div>
+        <div class="key-legend" aria-label="Keyboard Controls">
+          <span class="legend-item"><kbd>ARROWS</kbd>/<kbd>WASD</kbd> MOVE</span>
+          <span class="legend-item"><kbd>P</kbd> PAUSE</span>
+          <span class="legend-item"><kbd>M</kbd> MUTE</span>
+        </div>
+      </div>
+
+      <div class="dpad" role="group" aria-label="Directional Pad">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">&#9650;</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">&#9664;</button>
+        <span class="dpad-center" aria-hidden="true"></span>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">&#9654;</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">&#9660;</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
