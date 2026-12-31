@@ -1,0 +1,587 @@
+/* ==========================================================================
+   8-BIT SNAKE // RETRO ARCADE STYLESHEET
+   Pure offline CSS — crisp stepped pixel borders, CRT scanlines, no CDN fonts
+   ========================================================================== */
+
+:root {
+  --bg-void: #07090d;
+  --bg-grid-dot: #121824;
+  --housing-dark: #151b26;
+  --housing-mid: #1f2937;
+  --housing-light: #334155;
+  --housing-edge: #0b0f17;
+  --bezel-bg: #0b1014;
+  --crt-bg: #0b140c;
+
+  --neon-green: #4ade80;
+  --neon-green-dark: #16a34a;
+  --neon-amber: #facc15;
+  --neon-amber-dark: #ca8a04;
+  --neon-pink: #ff3b5c;
+  --neon-pink-dark: #be123c;
+  --pixel-white: #ecfdf5;
+  --pixel-muted: #94a3b8;
+
+  --font-pixel: "Lucida Console", "Consolas", "Courier New", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(var(--bg-grid-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--pixel-white);
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Arcade Cabinet Housing
+   ========================================================================== */
+
+.arcade-cabinet {
+  width: 100%;
+  max-width: 468px;
+  background: var(--housing-dark);
+  padding: 12px 14px 12px;
+  border: 3px solid var(--housing-light);
+  box-shadow:
+    inset 0 3px 0 #475569,
+    inset 0 -3px 0 var(--housing-edge),
+    0 0 0 3px var(--housing-edge),
+    0 0 0 6px #263244,
+    0 12px 0 3px #05070a,
+    0 0 32px rgba(74, 222, 128, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Top Marquee Strip
+   ========================================================================== */
+
+.cabinet-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: #0d121c;
+  border: 2px solid var(--housing-light);
+  box-shadow: inset 0 -2px 0 #070a0f;
+}
+
+.marquee-leds {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border: 1px solid #05070a;
+}
+
+.led-green {
+  background: var(--neon-green);
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.85);
+}
+
+.led-amber {
+  background: var(--neon-amber);
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.85);
+}
+
+.led-pink {
+  background: var(--neon-pink);
+  box-shadow: 0 0 6px rgba(255, 59, 92, 0.85);
+}
+
+.marquee-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--neon-green);
+  text-shadow:
+    2px 2px 0 #0c3b1e,
+    0 0 10px rgba(74, 222, 128, 0.35);
+  line-height: 1.1;
+}
+
+.marquee-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--neon-amber);
+  background: #1c2433;
+  padding: 2px 5px;
+  border: 1px solid var(--neon-amber-dark);
+}
+
+/* ==========================================================================
+   HUD Bar
+   ========================================================================== */
+
+.hud-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.65fr 1.15fr;
+  gap: 6px;
+}
+
+.hud-cell {
+  background: #0a0f14;
+  border: 2px solid #2a374b;
+  box-shadow: inset 0 2px 0 #05070a;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hud-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--pixel-muted);
+  line-height: 1;
+}
+
+.hud-value {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hud-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.45);
+}
+
+.hud-amber {
+  color: var(--neon-amber);
+  text-shadow: 0 0 6px rgba(250, 204, 21, 0.45);
+}
+
+.hud-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 6px rgba(255, 59, 92, 0.45);
+}
+
+.hud-status {
+  font-size: 12px;
+  color: var(--pixel-white);
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   CRT Bezel & Canvas Screen
+   ========================================================================== */
+
+.crt-bezel {
+  background: var(--bezel-bg);
+  padding: 8px;
+  border: 3px solid #2a374b;
+  box-shadow:
+    inset 0 0 0 2px #05070a,
+    inset 0 3px 8px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crt-screen {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--crt-bg);
+  border: 2px solid #1e3a24;
+  box-shadow:
+    0 0 0 2px #050806,
+    0 0 18px rgba(74, 222, 128, 0.14);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: var(--crt-bg);
+}
+
+/* Subtle CRT scanline + vignette layer — strictly non-blocking */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.22) 2px,
+      rgba(0, 0, 0, 0.22) 4px
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 68%,
+      rgba(0, 0, 0, 0.34) 100%
+    );
+}
+
+/* ==========================================================================
+   Canvas Overlay (Title / Pause / Game Over)
+   ========================================================================== */
+
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(6, 12, 8, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 316px;
+  background: #0d1610;
+  border: 3px solid var(--neon-green);
+  box-shadow:
+    0 0 0 3px #070d08,
+    0 0 0 6px #1e3a24,
+    0 0 20px rgba(74, 222, 128, 0.25);
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--neon-green);
+  text-shadow:
+    2px 2px 0 #092c15,
+    0 0 12px rgba(74, 222, 128, 0.5);
+  line-height: 1.15;
+}
+
+.overlay-subtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--neon-amber);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   8-Bit Pixel Buttons
+   ========================================================================== */
+
+.pixel-btn {
+  appearance: none;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #071109;
+  background: var(--neon-green);
+  border: 2px solid #050806;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow:
+    inset -2px -2px 0 var(--neon-green-dark),
+    inset 2px 2px 0 #86efac,
+    0 3px 0 #050806;
+  transition: transform 60ms steps(2), filter 80ms ease;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.1);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 var(--neon-green-dark),
+    0 1px 0 #050806;
+}
+
+.pixel-btn:focus-visible,
+.dpad-btn:focus-visible {
+  outline: 2px solid var(--pixel-white);
+  outline-offset: 2px;
+}
+
+.pixel-btn-primary {
+  font-size: 14px;
+  padding: 10px 20px;
+  min-width: 170px;
+}
+
+.pixel-btn-amber {
+  background: var(--neon-amber);
+  color: #1c1302;
+  box-shadow:
+    inset -2px -2px 0 var(--neon-amber-dark),
+    inset 2px 2px 0 #fef08a,
+    0 3px 0 #050806;
+}
+
+.pixel-btn-amber[aria-pressed="true"] {
+  background: #fde047;
+  box-shadow:
+    inset 2px 2px 0 var(--neon-amber-dark),
+    0 1px 0 #050806;
+}
+
+.pixel-btn-pink {
+  background: var(--neon-pink);
+  color: #fff1f2;
+  box-shadow:
+    inset -2px -2px 0 var(--neon-pink-dark),
+    inset 2px 2px 0 #fda4af,
+    0 3px 0 #050806;
+}
+
+.pixel-btn-pink[aria-pressed="true"] {
+  background: #475569;
+  color: #cbd5e1;
+  box-shadow:
+    inset -2px -2px 0 #1e293b,
+    inset 2px 2px 0 #64748b,
+    0 3px 0 #050806;
+}
+
+/* ==========================================================================
+   Control Deck: Action Buttons + Legend + Compact 8-Bit D-Pad
+   ========================================================================== */
+
+.control-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  background: #0d121c;
+  border: 2px solid #2a374b;
+  box-shadow: inset 0 2px 0 #070a0f;
+}
+
+.deck-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .pixel-btn {
+  flex: 1;
+  min-width: 96px;
+  padding: 7px 10px;
+}
+
+.key-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 10px;
+  color: var(--pixel-muted);
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.key-legend kbd {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--pixel-white);
+  background: #1e293b;
+  border: 1px solid #475569;
+  box-shadow: 0 2px 0 #05070a;
+  padding: 1px 4px;
+}
+
+/* Compact 3x3 Stepped Pixel D-Pad */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  grid-template-rows: repeat(3, 28px);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.dpad-btn {
+  appearance: none;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--pixel-white);
+  background: #273449;
+  border: 2px solid #05070a;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset -2px -2px 0 #111827,
+    inset 2px 2px 0 #475569,
+    0 2px 0 #05070a;
+}
+
+.dpad-btn:hover {
+  background: #334155;
+  color: var(--neon-green);
+}
+
+.dpad-btn:active {
+  transform: translateY(1px);
+  background: #1e293b;
+  box-shadow: inset 2px 2px 0 #0f172a;
+}
+
+.dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  background: #1a2332;
+  border: 2px solid #05070a;
+  box-shadow: inset 0 0 0 2px #0f172a;
+}
+
+.dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.dpad-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* ==========================================================================
+   Viewport-Height & Mobile Responsiveness (Zero Scrolling on Desktop)
+   ========================================================================== */
+
+@media (max-height: 675px) {
+  body {
+    padding: 6px;
+  }
+
+  .arcade-cabinet {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .crt-bezel {
+    padding: 6px;
+  }
+
+  .crt-screen {
+    width: min(400px, calc(100vh - 235px));
+    height: min(400px, calc(100vh - 235px));
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 6px;
+  }
+
+  .arcade-cabinet {
+    padding: 8px;
+  }
+
+  .crt-screen {
+    width: 100%;
+    height: auto;
+  }
+
+  .hud-value {
+    font-size: 13px;
+  }
+
+  .hud-status {
+    font-size: 11px;
+  }
+
+  .control-deck {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dpad {
+    align-self: center;
+  }
+}
